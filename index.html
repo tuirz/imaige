@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Test - fond blanc</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <p class="eyebrow">Test</p>
+        <h1>Fond blanc en un clic</h1>
+        <p class="subtitle">
+          Deposez plusieurs images, puis supprimez l'arriere-plan via le bouton.
+        </p>
+      </header>
+
+      <section class="controls" aria-label="Actions">
+        <label class="file-picker">
+          <input id="fileInput" type="file" accept="image/*" multiple>
+          <span>Choisir des images</span>
+        </label>
+
+        <label class="select">
+          <span>Preset</span>
+          <select id="presetSelect">
+            <option value="default" selected>Standard</option>
+            <option value="textile">Produit textile</option>
+          </select>
+        </label>
+
+        <label class="select">
+          <span>Mode</span>
+          <select id="modelSelect">
+            <option value="isnet_fp16" selected>Qualite (defaut)</option>
+            <option value="isnet">Precision</option>
+            <option value="isnet_quint8">Rapide</option>
+            <option value="contrast">Contraste (fond clair)</option>
+          </select>
+        </label>
+
+        <label class="select">
+          <span>Fond</span>
+          <select id="backgroundSelect">
+            <option value="white" selected>Blanc</option>
+            <option value="transparent">Transparent</option>
+          </select>
+        </label>
+
+        <label class="range">
+          <span>Force du masque</span>
+          <input id="alphaBoost" type="range" min="1" max="3" step="0.1" value="1.6">
+          <span id="alphaBoostValue">1.6x</span>
+        </label>
+
+        <label class="range">
+          <span>Seuil (masque / contraste)</span>
+          <input id="alphaThreshold" type="range" min="40" max="220" step="5" value="120">
+          <span id="alphaThresholdValue">120</span>
+        </label>
+
+        <label class="range">
+          <span>Expansion contours</span>
+          <input id="edgeGrow" type="range" min="0" max="4" step="1" value="1">
+          <span id="edgeGrowValue">1px</span>
+        </label>
+
+        <label class="toggle">
+          <input id="hardenMask" type="checkbox">
+          <span>Contours nets (peut couper)</span>
+        </label>
+
+        <button id="processBtn" type="button" disabled>
+          Supprimer l'arriere-plan
+        </button>
+
+        <button id="clearBtn" type="button" disabled>
+          Tout effacer
+        </button>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <section id="gallery" class="grid" aria-label="Resultats"></section>
+
+      <footer class="note">
+        Premier traitement: telechargement du modele, cela peut prendre un moment.
+      </footer>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
